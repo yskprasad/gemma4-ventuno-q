@@ -1,0 +1,37 @@
+# HTTPS in front of the web app (browsers allow the microphone only over HTTPS). The certificate is made on this board.
+{
+	admin off
+	default_sni @IP@
+	skip_install_trust
+	# nothing on ports 80 and 443
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+		# http:// typed for this port is sent on to https://
+		listener_wrappers {
+			http_redirect
+			tls
+		}
+	}
+}
+https://@IP@:@PORT@, https://@NAME@:@PORT@, https://localhost:@PORT@, https://127.0.0.1:@PORT@ {
+	tls internal
+	# local network only: IPv4, private addresses
+	bind tcp4/0.0.0.0
+	@outside not remote_ip 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12 127.0.0.0/8
+	abort @outside
+	handle_path /wake/* {
+		# only for people who are signed in to the web app
+		forward_auth 127.0.0.1:3000 {
+			uri /api/v1/auths/
+		}
+		reverse_proxy 127.0.0.1:8011 {
+			flush_interval -1
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000 {
+			flush_interval -1
+		}
+	}
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Gemma web app and Hey Dysk voice assistant
+Wants=pipewire.socket
+After=pipewire.socket wireplumber.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@DIR@
+ExecStart=/bin/bash @DIR@/board.sh boot
+ExecStop=/bin/bash @DIR@/board.sh stop
+TimeoutStartSec=900
+TimeoutStopSec=80
+# killing the NPU engine hard can leave the NPU stuck until a reboot
+SendSIGKILL=no
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,5 @@
+name: Hey Dysk Lights
+description: Shows on the LED matrix whether the voice assistant is ready, listening, thinking, speaking or done.
+ports: []
+bricks: []
+icon: 🎙️

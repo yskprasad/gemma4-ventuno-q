@@ -1,0 +1,17 @@
+# downloads and builds
+/model/
+/venv/
+__pycache__/
+loader/gemma-npu
+loader/searxng/
+assistant/models/asr/
+assistant/models/tts/
+assistant/models/wake/*
+!assistant/models/wake/keywords*.txt
+# made on the board; some of these hold keys
+assistant/wake.json
+assistant/.webui_key
+assistant/Caddyfile
+assistant/*.crt
+assistant/logs/
+loader/settings.json
